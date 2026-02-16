@@ -159,6 +159,7 @@ common_files += [
 files += [
   'src/engine_loop.cc',
   'src/engine.cc',
+  'src/neural/backends/network_backendserver.cc',
   'src/neural/backends/network_check.cc',
   'src/neural/backends/network_demux.cc',
   'src/neural/backends/network_mux.cc',
@@ -923,6 +924,14 @@ if get_option('rescorer')
        [common_files, 'src/trainingdata/rescorer.cc'],
        include_directories: includes, dependencies: [deps, gaviota_dep], install: true)
 endif
+
+#############################################################################
+## Utility tools
+#############################################################################
+
+executable('move_index_probe', 'tools/move_index_probe.cc',
+     common_files,
+     include_directories: includes, dependencies: deps, install: false)
 
 #############################################################################
 ## Tests
